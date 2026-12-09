@@ -15,49 +15,43 @@
   <style>
     :root {
       color-scheme: dark;
-      --bg: #07070a;
-      --bg-grid: #181a28;
-      --bg2: #0d0e14;
-      --card: #12131c;
-      --card-hover: #181a26;
-      --line: #222536;
-      --line-strong: #2e334a;
-      --line-glow: rgba(255,42,59,.25);
-      --tx: #f0f2f6;
-      --tx-heading: #ffffff;
-      --mut: #8b92a5;
-      --silver: #c2c7d0;
-      --red: #ff2a3b;
-      --red2: #b30f1d;
-      --red-glow: rgba(255,42,59,.4);
-      --red-bg: rgba(255,42,59,.12);
+      --bg: #111315;
+      --bg2: #191c1f;
+      --card: rgba(25, 28, 31, .86);
+      --card-hover: rgba(32, 36, 40, .94);
+      --line: #2b3035;
+      --line-strong: #3a4046;
+      --tx: #c4c9ce;
+      --tx-heading: #f3f4f5;
+      --mut: #9aa1a8;
+      --silver: #c4c9ce;
+      --red: #e26054;
+      --red2: #c7473c;
+      --red-glow: rgba(226, 96, 84, .18);
+      --red-bg: rgba(226, 96, 84, .1);
       --green: #00e676;
       --green-bg: rgba(0,230,118,.12);
       --amber: #ffab00;
-      --cyan: #00e5ff;
-      --cyan-bg: rgba(0,229,255,.12);
-      --shadow-sm: 0 1px 3px rgba(0,0,0,.4);
-      --shadow-md: 0 4px 6px -1px rgba(0,0,0,.5);
-      --shadow-lg: 0 10px 25px -3px rgba(0,0,0,.7);
-      --shadow-card: 0 8px 24px rgba(0,0,0,.45);
-      --shadow-hover: 0 16px 40px rgba(0,0,0,.7), 0 0 20px rgba(255,42,59,.15);
-      --glass-bg: rgba(7,7,10,.92);
-      --input-bg: #090a10;
-      --badge-bg: #141520;
-      --chip-bg: #0d0e14;
-      --chip-hover: #181a26;
+      --cyan: #aab4bf;
+      --cyan-bg: #252a2f;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .14);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, .24);
+      --shadow-lg: 0 14px 32px rgba(0, 0, 0, .28);
+      --shadow-card: 0 1px 3px rgba(0, 0, 0, .16);
+      --shadow-hover: 0 12px 28px rgba(0, 0, 0, .32);
+      --glass-bg: rgba(17, 19, 21, .9);
+      --input-bg: #15181a;
+      --badge-bg: #222629;
+      --chip-bg: rgba(25, 28, 31, .88);
+      --chip-hover: #252a2f;
       --terminal-bg: #040407;
       --terminal-tx: #79c0ff;
       --terminal-bar: #161926;
-      --pcb-bg: #09090d;
-      --pcb-board: #13141f;
-      --pcb-grid: #1c1e2e;
-      --pcb-border: #2a2e45;
-      --pcb-chip: #080910;
-      --footer-bg: #040407;
+      --footer-bg: rgba(21, 24, 26, .92);
       --r: 14px;
+      --ease-fluid: cubic-bezier(.22, 1, .36, 1);
       --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      --font-head: 'Rajdhani', var(--font-sans);
+      --font-head: var(--font-sans);
       --font-mono: 'JetBrains Mono', monospace;
     }
 
@@ -74,37 +68,36 @@
       background: var(--bg);
       color: var(--tx);
       font: 400 15px/1.65 var(--font-sans);
-      background-image: linear-gradient(var(--bg-grid) 1px, transparent 1px), linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
-      background-size: 48px 48px;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       transition: background-color .25s ease, color .25s ease;
+      overflow-x: hidden;
     }
 
-    body::before {
-      content: "";
+    /* GLOBAL FLUID CANVAS */
+    .bg-fluid-canvas {
       position: fixed;
       inset: 0;
-      background: radial-gradient(ellipse at 85% -15%, var(--red-glow), transparent 60%), radial-gradient(ellipse at 15% 105%, var(--cyan-bg), transparent 50%), var(--bg);
-      opacity: .9;
-      z-index: -1;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
       pointer-events: none;
     }
 
     h1, h2, h3, h4 {
       font-family: var(--font-head);
-      letter-spacing: .03em;
+      letter-spacing: -.035em;
       line-height: 1.18;
       margin: 0 0 .5em;
       color: var(--tx-heading);
-      text-transform: uppercase;
+      text-transform: none;
     }
 
-    h1 { font-size: clamp(1.9rem, 5vw, 3.5rem); font-weight: 700; }
-    h2 { font-size: clamp(1.45rem, 3vw, 2.2rem); font-weight: 700; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 700; line-height: 1.08; }
+    h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); font-weight: 700; line-height: 1.2; }
     h3 { font-size: 1.18rem; font-weight: 600; }
-    h4 { font-size: .9rem; font-weight: 600; letter-spacing: .12em; color: var(--silver); }
+    h4 { font-size: .9rem; font-weight: 600; letter-spacing: -.035em; color: var(--silver); }
 
     p { margin: 0 0 1em; }
     p:last-child { margin-bottom: 0; }
@@ -121,7 +114,13 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--line);
-      transition: border-color .3s, background-color .3s;
+      transition: border-color .35s var(--ease-fluid), background-color .35s var(--ease-fluid), box-shadow .35s var(--ease-fluid);
+    }
+
+    header.scrolled {
+      background: rgba(17, 19, 21, .92);
+      border-bottom-color: var(--line-strong);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .32);
     }
 
     .nav { display: flex; align-items: center; gap: 14px; height: 66px; }
@@ -134,9 +133,9 @@
       letter-spacing: .08em;
       color: var(--tx-heading);
       flex-shrink: 0;
-      transition: opacity .2s;
+      transition: opacity .25s var(--ease-fluid), transform .25s var(--ease-fluid);
     }
-    .brand:hover { opacity: .8; }
+    .brand:hover { opacity: .88; }
 
     .brand-icon {
       width: 34px; height: 34px;
@@ -146,31 +145,78 @@
       display: grid; place-items: center;
       box-shadow: var(--shadow-sm);
       overflow: hidden;
+      transition: transform .35s var(--ease-fluid), border-color .3s ease;
+    }
+    .brand:hover .brand-icon {
+      transform: scale(1.04);
+      border-color: var(--red);
     }
 
     .brand-icon img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
     .brand b { color: var(--red); }
 
-    nav.links { display: flex; gap: 4px; margin-left: auto; }
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      padding: 4px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(255, 255, 255, .04);
+    }
 
     nav.links a {
-      padding: 7px 12px;
+      position: relative;
+      padding: 7px 14px;
       border-radius: 8px;
+      border: 1px solid transparent;
       color: var(--mut);
       font-weight: 600;
       font-size: .88rem;
-      transition: all .2s ease;
+      transition: color .25s var(--ease-fluid), background-color .25s var(--ease-fluid), border-color .25s var(--ease-fluid), box-shadow .25s var(--ease-fluid);
       white-space: nowrap;
     }
 
-    nav.links a:hover { color: var(--tx-heading); background: rgba(0,0,0,.04); }
-    html[data-theme="dark"] nav.links a:hover { background: rgba(255,255,255,.06); }
-    nav.links a.on { color: var(--red); background: var(--red-bg); border: 1px solid var(--red-glow); }
+    nav.links a::after {
+      content: "";
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 99px;
+      background: var(--red);
+      transform: scaleX(0);
+      transform-origin: center;
+      opacity: 0;
+      transition: transform .3s var(--ease-fluid), opacity .25s ease;
+    }
+
+    nav.links a:hover {
+      color: var(--tx-heading);
+      background: rgba(255, 255, 255, .06);
+      border-color: rgba(255, 255, 255, .08);
+    }
+    nav.links a:hover::after { transform: scaleX(.5); opacity: .65; }
+
+    nav.links a.on {
+      color: #ffffff;
+      background: rgba(226, 96, 84, .18);
+      border-color: rgba(226, 96, 84, .5);
+      box-shadow: 0 0 18px rgba(226, 96, 84, .18), inset 0 1px 0 rgba(255, 255, 255, .1);
+    }
+    nav.links a.on::after {
+      transform: scaleX(1);
+      opacity: 1;
+      box-shadow: 0 0 8px rgba(226, 96, 84, .7);
+    }
 
     .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
     .srch-wrap { position: relative; display: flex; align-items: center; }
-    .srch-icon { position: absolute; left: 11px; color: var(--mut); pointer-events: none; }
+    .srch-icon { position: absolute; left: 11px; color: var(--mut); pointer-events: none; transition: color .2s ease; }
+    .srch-wrap:focus-within .srch-icon { color: var(--red); }
 
     .srch {
       background: var(--input-bg);
@@ -181,7 +227,7 @@
       min-height: 40px;
       font-family: var(--font-sans);
       font-size: .87rem;
-      transition: all .2s;
+      transition: border-color .25s var(--ease-fluid), box-shadow .25s var(--ease-fluid), width .3s var(--ease-fluid), background-color .25s ease;
       box-shadow: var(--shadow-sm);
     }
 
@@ -202,8 +248,11 @@
     }
 
     .navsr { width: 175px; }
+    .navsr:focus { width: 215px; }
 
     .btn {
+      position: relative;
+      overflow: hidden;
       display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       padding: 9px 17px;
       border-radius: 9px;
@@ -214,7 +263,7 @@
       background: var(--bg2);
       color: var(--tx-heading);
       cursor: pointer;
-      transition: all .2s cubic-bezier(.16,1,.3,1);
+      transition: transform .25s var(--ease-fluid), border-color .25s ease, background-color .25s ease, box-shadow .25s var(--ease-fluid), color .2s ease;
       min-height: 42px;
       user-select: none;
       white-space: nowrap;
@@ -223,7 +272,8 @@
     }
 
     .btn:hover { border-color: var(--mut); transform: translateY(-1px); box-shadow: var(--shadow-md); }
-    .btn:active { transform: translateY(0); }
+    .btn:active { transform: translateY(0) scale(.98); }
+    .btn:disabled { opacity: .48; cursor: not-allowed; transform: none; }
 
     .btn.p {
       background: linear-gradient(180deg, var(--red), var(--red2));
@@ -231,6 +281,16 @@
       color: #fff;
       box-shadow: 0 4px 14px var(--red-glow);
     }
+    .btn.p::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.18) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform .65s var(--ease-fluid);
+      pointer-events: none;
+    }
+    .btn.p:hover::before { transform: translateX(120%); }
     .btn.p:hover { box-shadow: 0 8px 24px var(--red-glow); border-color: var(--red); color: #fff; }
 
     .btn.s { padding: 7px 12px; min-height: 36px; font-size: .84rem; border-radius: 8px; }
@@ -238,6 +298,7 @@
     .btn.icon-only {
       width: 40px; height: 40px; min-height: 40px; padding: 0;
       position: relative; display: grid; place-items: center;
+      overflow: visible;
     }
 
     .cart-badge {
@@ -248,6 +309,14 @@
       border-radius: 50%; display: grid; place-items: center;
       border: 2px solid var(--bg2);
       box-shadow: 0 2px 6px rgba(0,0,0,.18);
+      transition: transform .25s var(--ease-fluid);
+    }
+    .cart-badge.pop { animation: badgePop .38s var(--ease-fluid); }
+
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.38); }
+      100% { transform: scale(1); }
     }
 
     .burger {
@@ -260,7 +329,7 @@
       font-size: 1.2rem;
       cursor: pointer;
       align-items: center; justify-content: center;
-      transition: all .2s;
+      transition: border-color .2s, color .2s, transform .2s var(--ease-fluid);
     }
     .burger:hover { border-color: var(--red); color: var(--red); }
 
@@ -273,30 +342,56 @@
       -webkit-backdrop-filter: blur(20px);
       z-index: 99;
       padding: 18px;
+      display: flex;
       flex-direction: column;
       gap: 10px;
       border-bottom: 1px solid var(--line);
-      display: none;
-      animation: slideDown .22s ease-out;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity .28s var(--ease-fluid), transform .28s var(--ease-fluid), visibility .28s;
       overflow-y: auto;
       max-height: calc(100dvh - 73px);
     }
 
-    .mobile-drawer.open { display: flex; }
-    body.menu-open { overflow: hidden; }
-
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .mobile-drawer.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
     }
+    .mobile-drawer nav a {
+      border: 1px solid transparent;
+      transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .mobile-drawer nav a.on {
+      color: #fff;
+      background: rgba(226, 96, 84, .18);
+      border-color: rgba(226, 96, 84, .48);
+    }
+    body.menu-open { overflow: hidden; }
 
     @media (max-width: 1120px) {
       .burger { display: flex; }
       nav.links, .srch-wrap, .navcta { display: none; }
     }
 
-    /* LAYOUT */
-    main { flex: 1; }
+    /* LAYOUT & PAGE TRANSITION */
+    main {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+    main.page-enter {
+      animation: pageEnter .45s var(--ease-fluid) both;
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
     section { padding: 68px 0; }
     section.sm { padding: 38px 0; }
 
@@ -354,134 +449,48 @@
 
     .row { display: flex; gap: 11px; flex-wrap: wrap; margin-top: 26px; }
 
-    .hero .vis {
-      position: relative;
-      aspect-ratio: 1;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: var(--card);
-      display: flex; flex-direction: column;
-      justify-content: center; align-items: center;
-      overflow: hidden;
-      box-shadow: var(--shadow-lg), 0 0 0 1px var(--line);
-      padding: 18px;
-    }
-
-    .circuit-bg {
-      position: absolute; inset: 0;
-      width: 100%; height: 100%;
-      transition: transform .6s cubic-bezier(.16,1,.3,1);
-      pointer-events: none;
-    }
-
-    .hero .vis:hover .circuit-bg { transform: scale(1.04); }
-
-    .hero-device-box {
-      position: relative; z-index: 2;
-      width: 100%; max-width: 330px;
-      background: var(--bg2);
-      border: 1px solid var(--line-strong);
-      border-radius: 15px;
-      box-shadow: var(--shadow-lg);
-      padding: 13px;
-      display: flex; flex-direction: column; gap: 10px;
-      transition: transform .4s ease, box-shadow .4s ease;
-    }
-
-    .hero .vis:hover .hero-device-box {
-      transform: translateY(-4px);
-      box-shadow: 0 20px 40px rgba(0,0,0,.12), 0 0 0 1px var(--red);
-    }
-
-    .hero-device-top {
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid var(--line); padding-bottom: 8px;
-    }
-
-    .device-dots { display: flex; gap: 6px; }
-
-    .dot-led { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot-led.green { background: #16a34a; box-shadow: 0 0 6px #16a34a; }
-    .dot-led.red { background: var(--red); box-shadow: 0 0 6px var(--red); animation: pulseLed 2s infinite ease-in-out; }
-    .dot-led.cyan { background: var(--cyan); box-shadow: 0 0 6px var(--cyan); }
-
-    @keyframes pulseLed {
-      0%, 100% { opacity: 1; }
-      50% { opacity: .35; }
-    }
-
-    .device-status-chip { font: 600 .67rem var(--font-mono); color: var(--mut); letter-spacing: .08em; }
-
-    .hero-screen-wrap {
-      aspect-ratio: 1;
-      background: #090a10;
-      border-radius: 10px;
-      overflow: hidden;
-      display: grid; place-items: center;
-      border: 1px solid var(--line);
-    }
-
-    .hero-logo-img {
-      width: 90%; height: 90%;
-      object-fit: contain;
-      border-radius: 6px;
-      filter: drop-shadow(0 0 14px rgba(220,38,38,.35));
-      transition: transform .4s ease, filter .4s ease;
-    }
-
-    .hero .vis:hover .hero-logo-img {
-      transform: scale(1.04);
-      filter: drop-shadow(0 0 22px rgba(220,38,38,.55));
-    }
-
-    .hero-device-bot {
-      display: flex; justify-content: space-between; align-items: center;
-      padding-top: 8px; border-top: 1px solid var(--line); gap: 6px;
-    }
-
-    .device-spec-tag {
-      font: 600 .63rem var(--font-mono);
-      color: var(--mut);
-      background: var(--badge-bg);
-      padding: 3px 7px;
-      border-radius: 5px;
-      border: 1px solid var(--line);
-    }
-
     /* GRID / CARDS */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: var(--r);
+      border-radius: 12px;
       overflow: hidden;
-      transition: all .3s cubic-bezier(.16,1,.3,1);
+      transition: transform .35s var(--ease-fluid), border-color .3s ease, box-shadow .35s var(--ease-fluid), background-color .3s ease;
       display: flex; flex-direction: column;
       position: relative;
-      box-shadow: var(--shadow-card);
+      box-shadow: none;
+      --mx: 50%;
+      --my: 50%;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
-    .card:hover { border-color: var(--red); transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-
-    .pimg {
-      aspect-ratio: 4/3;
-      background: var(--pcb-bg);
-      border-bottom: 1px solid var(--line);
-      overflow: hidden; position: relative; display: block;
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(226, 96, 84, .1), rgba(170, 180, 191, .04) 40%, transparent 70%);
+      opacity: 0;
+      transition: opacity .35s ease;
+      pointer-events: none;
     }
 
-    .pimg svg { width: 100%; height: 100%; transition: transform .5s ease; }
-    .card:hover .pimg svg { transform: scale(1.04); }
+    .card:hover::after { opacity: 1; }
+    .card:hover { border-color: var(--line-strong); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 
     .cb {
       padding: 18px;
       display: flex; flex-direction: column; gap: 9px;
       flex: 1;
+      position: relative;
+      z-index: 1;
     }
 
     .cb h3 { margin: 2px 0 0; font-size: 1.12rem; color: var(--tx-heading); }
@@ -505,8 +514,13 @@
     .status-badge.no { color: var(--amber); }
 
     .status-dot { width: 6px; height: 6px; border-radius: 50%; }
-    .status-badge.ok .status-dot { background: var(--green); box-shadow: 0 0 5px var(--green); }
+    .status-badge.ok .status-dot { background: var(--green); box-shadow: 0 0 6px var(--green); animation: statusPulse 2.4s ease-in-out infinite; }
     .status-badge.no .status-dot { background: var(--amber); box-shadow: 0 0 5px var(--amber); }
+
+    @keyframes statusPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .55; transform: scale(.85); }
+    }
 
     .key {
       font: 500 .79rem var(--font-mono);
@@ -534,11 +548,13 @@
       border-radius: 99px; padding: 6px 14px;
       cursor: pointer;
       font: 600 .83rem var(--font-sans);
-      transition: all .2s; user-select: none;
+      transition: color .2s ease, border-color .2s ease, background-color .25s var(--ease-fluid), transform .2s var(--ease-fluid);
+      user-select: none;
       box-shadow: var(--shadow-sm);
     }
 
-    .chip:hover { color: var(--tx-heading); border-color: var(--silver); background: var(--chip-hover); }
+    .chip:hover { color: var(--tx-heading); border-color: var(--silver); background: var(--chip-hover); transform: translateY(-1px); }
+    .chip:active { transform: scale(.97); }
     .chip.on { border-color: var(--red); color: #fff; background: var(--red); box-shadow: 0 4px 12px var(--red-glow); }
 
     /* STEPS */
@@ -555,11 +571,13 @@
       border-radius: var(--r); padding: 20px;
       background: var(--card);
       position: relative;
-      transition: all .25s;
+      transition: transform .32s var(--ease-fluid), border-color .25s ease, box-shadow .32s var(--ease-fluid);
       box-shadow: var(--shadow-card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
-    .steps div:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .steps div:hover { border-color: var(--line-strong); transform: translateY(-3px); box-shadow: var(--shadow-md); }
 
     .steps div::before {
       content: "0" counter(s);
@@ -593,11 +611,15 @@
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 
     .panel {
+      position: relative;
       border: 1px solid var(--line);
       border-radius: var(--r);
       background: var(--card);
       padding: 22px;
       box-shadow: var(--shadow-card);
+      transition: border-color .3s ease, box-shadow .3s var(--ease-fluid);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     /* TERMINAL */
@@ -646,10 +668,24 @@
     }
 
     .prog i {
+      position: relative;
       display: block; height: 100%; width: 0;
       background: linear-gradient(90deg, var(--red2), var(--red), var(--cyan));
-      transition: width .3s ease;
+      transition: width .35s var(--ease-fluid);
       box-shadow: 0 0 8px var(--red);
+    }
+
+    .prog i::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent);
+      animation: progShimmer 1.4s linear infinite;
+    }
+
+    @keyframes progShimmer {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(100%); }
     }
 
     .pipe { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 13px; }
@@ -659,7 +695,7 @@
       padding: 5px 11px; border-radius: 99px;
       border: 1px solid var(--line);
       color: var(--mut); background: var(--badge-bg);
-      transition: all .2s;
+      transition: all .28s var(--ease-fluid);
     }
 
     .pipe .on { color: #fff; border-color: var(--red); background: var(--red); box-shadow: 0 2px 8px var(--red-glow); }
@@ -675,16 +711,24 @@
       border: 1px solid var(--line);
       border-radius: 11px; padding: 15px 18px;
       margin-bottom: 9px; background: var(--card);
-      transition: border-color .2s, box-shadow .2s;
+      transition: border-color .25s ease, box-shadow .25s ease, background-color .25s ease;
       box-shadow: var(--shadow-sm);
     }
 
     details[open] { border-color: var(--red); box-shadow: var(--shadow-md); }
+    details[open] p { animation: faqReveal .32s var(--ease-fluid) both; }
+
+    @keyframes faqReveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     summary {
       cursor: pointer; font-weight: 600; font-size: .98rem;
       color: var(--tx-heading); user-select: none;
+      transition: color .2s ease;
     }
+    summary:hover { color: var(--red); }
 
     details p { color: var(--mut); margin: 9px 0 0; line-height: 1.65; }
 
@@ -696,11 +740,14 @@
       color: var(--tx); border-radius: 9px;
       padding: 11px 13px;
       font-family: var(--font-sans); font-size: .92rem;
-      transition: all .2s; box-shadow: var(--shadow-sm);
+      transition: border-color .25s ease, box-shadow .25s ease;
+      box-shadow: var(--shadow-sm);
     }
 
     /* FOOTER */
     footer {
+      position: relative;
+      z-index: 1;
       border-top: 1px solid var(--line);
       background: var(--footer-bg);
       padding: 52px 0 26px;
@@ -715,10 +762,10 @@
     footer a {
       display: block; color: var(--mut);
       font-size: .89rem; padding: 4px 0;
-      transition: color .2s, transform .2s;
+      transition: color .22s ease, transform .25s var(--ease-fluid);
     }
 
-    footer a:hover { color: var(--red); transform: translateX(3px); }
+    footer a:hover { color: var(--red); transform: translateX(4px); }
 
     .copy {
       border-top: 1px solid var(--line);
@@ -731,29 +778,19 @@
     /* REVEAL */
     .rv {
       opacity: 0;
-      transform: translateY(15px);
+      transform: translateY(18px);
+      will-change: opacity, transform;
     }
     .rv.in {
       opacity: 1;
       transform: none;
-      animation: revealUp .65s cubic-bezier(.16,1,.3,1) both;
+      animation: revealUp .7s var(--ease-fluid) var(--rv-delay, 0ms) both;
+      will-change: auto;
     }
 
     @keyframes revealUp {
-      from { opacity: 0; transform: translateY(15px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .grid > .rv:nth-child(2).in { animation-delay: 70ms; }
-    .grid > .rv:nth-child(3).in { animation-delay: 140ms; }
-    .grid > .rv:nth-child(4).in { animation-delay: 210ms; }
-    .grid > .rv:nth-child(5).in { animation-delay: 280ms; }
-    .grid > .rv:nth-child(6).in { animation-delay: 350ms; }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { transition: none !important; animation: none !important; }
-      .hero::before { animation: none !important; }
-      .rv { opacity: 1; transform: none; }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: none; }
     }
 
     /* ARTICLE */
@@ -778,11 +815,11 @@
     /* CART DRAWER */
     .drawer-overlay {
       position: fixed; inset: 0;
-      background: rgba(15,23,42,.55);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(10,12,15,.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 200; opacity: 0; pointer-events: none;
-      transition: opacity .3s;
+      transition: opacity .35s var(--ease-fluid);
     }
     .drawer-overlay.open { opacity: 1; pointer-events: auto; }
 
@@ -792,9 +829,9 @@
       background: var(--bg2); border-left: 1px solid var(--line);
       z-index: 201;
       transform: translateX(100%);
-      transition: transform .32s cubic-bezier(.16,1,.3,1);
+      transition: transform .42s var(--ease-fluid);
       display: flex; flex-direction: column;
-      padding: 22px; box-shadow: -8px 0 28px rgba(0,0,0,.13);
+      padding: 22px; box-shadow: -8px 0 36px rgba(0,0,0,.28);
     }
 
     .drawer-overlay.open .cart-drawer { transform: translateX(0); }
@@ -811,9 +848,9 @@
       color: var(--tx-heading); border-radius: 7px;
       width: 33px; height: 33px; font-size: 1.1rem;
       cursor: pointer; display: grid; place-items: center;
-      transition: all .2s;
+      transition: border-color .2s, color .2s, transform .2s var(--ease-fluid);
     }
-    .close-btn:hover { border-color: var(--red); color: var(--red); }
+    .close-btn:hover { border-color: var(--red); color: var(--red); transform: rotate(90deg); }
 
     .cart-items {
       flex: 1; overflow-y: auto; padding: 14px 0;
@@ -824,6 +861,14 @@
       display: flex; gap: 11px;
       background: var(--bg); border: 1px solid var(--line);
       padding: 13px; border-radius: 10px; align-items: center;
+      animation: cartItemIn .3s var(--ease-fluid) both;
+      transition: border-color .2s ease;
+    }
+    .cart-item:hover { border-color: var(--line-strong); }
+
+    @keyframes cartItemIn {
+      from { opacity: 0; transform: translateX(10px); }
+      to { opacity: 1; transform: translateX(0); }
     }
 
     .cart-item-info { flex: 1; }
@@ -841,7 +886,9 @@
       color: var(--tx-heading); font-size: 1rem;
       cursor: pointer; width: 22px; height: 22px;
       display: grid; place-items: center;
+      transition: color .15s ease, transform .15s ease;
     }
+    .qty-btn:hover { color: var(--red); transform: scale(1.15); }
 
     .qty-val { font: 600 .84rem var(--font-mono); width: 18px; text-align: center; }
 
@@ -871,19 +918,18 @@
       box-shadow: var(--shadow-lg);
       display: flex; align-items: center; gap: 8px;
       pointer-events: auto;
-      animation: toastIn .27s cubic-bezier(.16,1,.3,1);
-      transition: opacity .3s, transform .3s;
+      animation: toastIn .32s var(--ease-fluid);
+      transition: opacity .3s ease, transform .3s var(--ease-fluid);
     }
 
     @keyframes toastIn {
-      from { opacity: 0; transform: translateY(10px) scale(.96); }
+      from { opacity: 0; transform: translateY(12px) scale(.95); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     /* RESPONSIVE */
     @media (max-width: 860px) {
       .hero { grid-template-columns: 1fr; padding-top: 26px; gap: 30px; }
-      .hero .vis { max-width: 320px; margin: 0 auto; }
       .two { grid-template-columns: 1fr; gap: 22px; }
       .fg { grid-template-columns: 1fr 1fr; gap: 22px; }
       section { padding: 44px 0; }
@@ -901,62 +947,17 @@
       .acts { flex-direction: column; }
       .acts .btn { width: 100%; }
       .steps { grid-template-columns: 1fr; }
-      .hero-stats-row { flex-direction: column; gap: 12px; }
     }
 
-    /* Clean storefront */
-    :root {
-      --bg: #111315;
-      --bg-grid: transparent;
-      --bg2: #191c1f;
-      --card: #191c1f;
-      --card-hover: #202428;
-      --line: #2b3035;
-      --line-strong: #3a4046;
-      --tx: #c4c9ce;
-      --tx-heading: #f3f4f5;
-      --mut: #9aa1a8;
-      --silver: #c4c9ce;
-      --red: #e26054;
-      --red2: #c7473c;
-      --red-glow: rgba(226, 96, 84, .16);
-      --red-bg: rgba(226, 96, 84, .1);
-      --cyan: #aab4bf;
-      --cyan-bg: #252a2f;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, .14);
-      --shadow-md: 0 4px 12px rgba(0, 0, 0, .2);
-      --shadow-lg: 0 12px 28px rgba(0, 0, 0, .24);
-      --shadow-card: 0 1px 3px rgba(0, 0, 0, .16);
-      --shadow-hover: 0 8px 20px rgba(0, 0, 0, .24);
-      --glass-bg: rgba(17, 19, 21, .96);
-      --input-bg: #15181a;
-      --badge-bg: #222629;
-      --chip-bg: #191c1f;
-      --chip-hover: #252a2f;
-      --footer-bg: #15181a;
-      --font-head: var(--font-sans);
-    }
-
-    body {
-      background-image: none;
-      font-size: 15px;
-      line-height: 1.65;
-    }
-
-    body::before { display: none; }
-    h1, h2, h3, h4 { letter-spacing: -.035em; text-transform: none; }
-    h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.08; }
-    h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); line-height: 1.2; }
-
+    /* Storefront refinements */
     .nav { height: 72px; gap: 22px; }
     .brand { font: 700 1.12rem var(--font-sans); letter-spacing: -.04em; }
     .brand-icon { border-radius: 8px; box-shadow: none; }
-    nav.links { gap: 8px; }
+    nav.links { gap: 6px; }
     nav.links a { font-size: .9rem; }
-    nav.links a.on { border-color: transparent; background: transparent; }
     .btn { border-radius: 8px; box-shadow: none; }
-    .btn:hover { transform: none; box-shadow: var(--shadow-sm); }
-    .btn.p, .btn.p:hover { box-shadow: none; }
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .btn.p, .btn.p:hover { box-shadow: 0 4px 16px rgba(226, 96, 84, .22); }
     :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
 
     .hero {
@@ -975,27 +976,27 @@
       width: min(680px, 90vw);
       height: min(480px, 65vw);
       background: radial-gradient(ellipse at 45% 45%, var(--red-glow), transparent 68%), radial-gradient(ellipse at 75% 65%, var(--cyan-bg), transparent 56%);
-      filter: blur(22px);
-      opacity: .8;
+      filter: blur(28px);
+      opacity: .75;
       pointer-events: none;
       animation: heroAtmosphere 14s ease-in-out infinite alternate;
     }
     @keyframes heroAtmosphere {
-      from { transform: translate3d(-12px, -8px, 0) scale(.96); }
-      to { transform: translate3d(12px, 10px, 0) scale(1.04); }
+      from { transform: translate3d(-14px, -10px, 0) scale(.96); }
+      to { transform: translate3d(14px, 12px, 0) scale(1.05); }
     }
     .hero > .eyebrow,
     .hero > h1,
     .hero > p,
     .hero > .row {
-      animation: heroEntrance .75s cubic-bezier(.16,1,.3,1) both;
+      animation: heroEntrance .8s var(--ease-fluid) both;
     }
-    .hero > .eyebrow { animation-delay: 80ms; }
-    .hero > h1 { animation-delay: 160ms; }
-    .hero > p { animation-delay: 240ms; }
-    .hero > .row { animation-delay: 320ms; }
+    .hero > .eyebrow { animation-delay: 60ms; }
+    .hero > h1 { animation-delay: 140ms; }
+    .hero > p { animation-delay: 220ms; }
+    .hero > .row { animation-delay: 300ms; }
     @keyframes heroEntrance {
-      from { opacity: 0; transform: translateY(18px); }
+      from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .hero h1 { max-width: 790px; margin: 0 0 22px; }
@@ -1012,9 +1013,6 @@
     #app > section:first-child { padding-top: 58px; }
     #app > section:first-child > .wrap > .eyebrow { margin-bottom: 12px; }
     #app > section:first-child > .wrap > h2 { margin-bottom: 30px; }
-    .grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-    .card { border-radius: 12px; box-shadow: none; }
-    .card:hover { border-color: var(--line-strong); transform: translateY(-2px); box-shadow: var(--shadow-md); }
     .product-mark {
       min-height: 74px;
       display: flex;
@@ -1028,8 +1026,47 @@
       font-weight: 600;
       letter-spacing: .08em;
       text-transform: uppercase;
+      transition: background-color .3s ease, color .3s ease;
     }
+    .card:hover .product-mark { background: var(--card-hover); color: var(--tx); }
     .product-mark span:last-child { color: #a1a1aa; font: 500 .75rem var(--font-mono); }
+    .product-mark.product-image {
+      position: relative;
+      display: block;
+      width: auto;
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+      margin: 18px 18px 0;
+      padding: 0;
+      border: 0;
+      border-radius: 12px;
+      background: var(--badge-bg);
+      overflow: hidden;
+    }
+    .product-mark.product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .55s var(--ease-fluid);
+    }
+    .product-image-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 5px 9px;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 6px;
+      background: rgba(17,19,21,.88);
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 1.2;
+      text-transform: none;
+    }
+    .card:hover .product-mark.product-image img { transform: scale(1.05); }
     .product-detail-mark {
       min-height: 230px;
       display: grid;
@@ -1043,6 +1080,20 @@
       padding: 28px;
     }
     .product-detail-mark strong { color: var(--tx-heading); font-size: 1.15rem; }
+    .product-detail-mark.product-detail-image {
+      min-height: 230px;
+      padding: 0;
+      overflow: hidden;
+    }
+    .product-detail-mark.product-detail-image img {
+      width: 100%;
+      height: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      display: block;
+      transition: transform .6s var(--ease-fluid);
+    }
+    .product-detail-mark.product-detail-image:hover img { transform: scale(1.03); }
     .cb { padding: 20px; gap: 11px; }
     .cb h3 { font-size: 1.05rem; letter-spacing: -.02em; }
     .cb p { font-size: .9rem; }
@@ -1063,7 +1114,7 @@
     .chip.on { color: #fff; background: var(--tx-heading); border-color: var(--tx-heading); box-shadow: none; }
     .steps { gap: 12px; }
     .steps div { box-shadow: none; }
-    .steps div:hover { transform: none; box-shadow: var(--shadow-sm); }
+    .steps div:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
     .steps div::before { font: 600 .8rem var(--font-mono); }
     footer { margin-top: 20px; padding-top: 44px; }
 
@@ -1111,10 +1162,18 @@
       }
       .toast { max-width: 100%; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .hero::before { animation: none !important; }
+      .rv { opacity: 1 !important; transform: none !important; }
+      .bg-fluid-canvas { display: none; }
+    }
   </style>
 </head>
 
 <body>
+  <canvas class="bg-fluid-canvas" id="bgFluidCanvas" aria-hidden="true"></canvas>
 
   <header id="hd">
     <div class="wrap nav">
@@ -1164,7 +1223,7 @@
     <div class="cart-drawer">
       <div class="drawer-header">
         <h3>Order Cart</h3>
-        <button type="button" class="close-btn" id="closeCartBtn">&times;</button>
+        <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
       </div>
       <div class="cart-items" id="cartItemsList">
         <p class="muted" style="text-align:center;margin-top:40px">Your cart is empty.<br>Browse the store to add hardware.</p>
@@ -1185,7 +1244,7 @@
     <div class="wrap">
       <div class="fg" id="ft"></div>
       <div class="copy">
-        <div>&copy; 2024 RootCircuits. Hardware Built for Security Research.</div>
+        <div>&copy; <span id="copyrightYear"></span> RootCircuits. Hardware Built for Security Research.</div>
         <div class="muted">Authorized Lab &amp; Educational Use Only</div>
       </div>
     </div>
@@ -1202,6 +1261,7 @@
       {
         id: "hackheld-vega-ii",
         name: "HackHeld Vega II",
+        image: "hackhelld.png",
         cat: "IoT Security",
         price: 2499,
         stock: true,
@@ -1423,6 +1483,7 @@
     ];
 
     let CART = [];
+    let revealObserver = null;
 
     function loadCart() {
       try { const s = localStorage.getItem("rc_cart"); if (s) CART = JSON.parse(s); } catch(e) {}
@@ -1440,6 +1501,12 @@
       const existing = CART.find(i => i.id === productId);
       if (existing) { existing.qty += 1; } else { CART.push({ id: product.id, name: product.name, price: product.price, qty: 1 }); }
       saveCart();
+      const badge = document.getElementById("cartBadge");
+      if (badge) {
+        badge.classList.remove("pop");
+        void badge.offsetWidth;
+        badge.classList.add("pop");
+      }
       showToast(product.name + " added to cart");
       openCartDrawer();
     }
@@ -1505,16 +1572,19 @@
     const inr = n => "\u20B9" + n.toLocaleString("en-IN");
     const waSingle = p => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hello " + CONFIG.brand + "!\n\nInquiry for:\nProduct: " + p.name + "\nPrice: " + inr(p.price) + "\n\nPlease share availability and payment details.");
 
-    const card = (p, i) => '<article class="card rv"><a class="product-mark" href="#/p/' + p.id + '" aria-label="' + p.name + '"><span>' + p.cat + '</span><span>' + String(i + 1).padStart(2, "0") + '</span></a><div class="cb"><h3>' + p.name + '</h3><p>' + p.short + '</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:5px"><span class="price">' + inr(p.price) + '</span><span class="status-badge ' + (p.stock ? "ok" : "no") + '"><span class="status-dot"></span>' + (p.stock ? "In Stock" : "Pre-Order") + '</span></div><div class="acts"><a class="btn s" href="#/p/' + p.id + '">Details</a><button type="button" class="btn p s" onclick="addToCart(\'' + p.id + '\')">Add to Order</button></div></div></article>';
+    const card = (p, i) => '<article class="card rv">' + (p.image
+      ? '<a class="product-mark product-image" href="#/p/' + p.id + '" aria-label="' + p.name + '"><img src="' + p.image + '" alt="' + p.name + '"><span class="product-image-badge">' + p.cat + '</span></a>'
+      : '<a class="product-mark" href="#/p/' + p.id + '" aria-label="' + p.name + '"><span>' + p.cat + '</span><span>' + String(i + 1).padStart(2, "0") + '</span></a>'
+    ) + '<div class="cb"><h3>' + p.name + '</h3><p>' + p.short + '</p><div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:5px"><span class="price">' + inr(p.price) + '</span><span class="status-badge ' + (p.stock ? "ok" : "no") + '"><span class="status-dot"></span>' + (p.stock ? "In Stock" : "Pre-Order") + '</span></div><div class="acts"><a class="btn s" href="#/p/' + p.id + '">Details</a><button type="button" class="btn p s" onclick="addToCart(\'' + p.id + '\')">Add to Order</button></div></div></article>';
 
     const flow = '<div class="steps"><div><b>Select Hardware</b><small>Browse tools built for lab and security research.</small></div><div><b>Check Specifications</b><small>Review pinouts, protocols, logic levels, and drivers.</small></div><div><b>Add to Cart</b><small>Build your itemized kit, then initiate a WhatsApp order.</small></div><div><b>Confirm &amp; Pay</b><small>Receive order confirmation and a secure payment link.</small></div><div><b>Dispatch &amp; Track</b><small>Hardware shipped via express courier with tracking.</small></div></div>';
 
     const faqHtml = () => FAQ.map(f => '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>').join("");
 
-    const respBanner = '<section><div class="wrap"><div class="panel"><div class="eyebrow">Responsible Research &amp; Ethics</div><h2>Built for Authorized Security Work</h2><p class="note">RootCircuits products are designed strictly for authorized penetration testing, security research, academic laboratory experiments, and embedded firmware development. Always ensure you have explicit written authorization before conducting research on any target system or network.</p></div></div></section>';
+    const respBanner = '<section><div class="wrap"><div class="panel rv"><div class="eyebrow">Responsible Research &amp; Ethics</div><h2>Built for Authorized Security Work</h2><p class="note">RootCircuits products are designed strictly for authorized penetration testing, security research, academic laboratory experiments, and embedded firmware development. Always ensure you have explicit written authorization before conducting research on any target system or network.</p></div></div></section>';
 
     const pages = {
-      home: () => '<div class="wrap hero"><div class="eyebrow">RootCircuits Hardware</div><h1>Tools for the work beneath the surface.</h1><p>Thoughtful hardware for embedded development, security research, and hands-on learning. Explore reliable lab tools, clear specifications, and straightforward ordering.</p><div class="row"><a class="btn p" href="#/store">Browse the store</a><a class="btn" href="#/flasher">Open web flasher</a></div></div><section><div class="wrap"><div class="eyebrow">Selected hardware</div><h2>Made for your workbench</h2><div class="grid">' + PRODUCTS.filter(p => p.feat).map(card).join("") + '</div><div class="row"><a class="btn" href="#/store">View all hardware</a></div></div></section>' + respBanner,
+      home: () => '<div class="wrap hero"><div class="eyebrow">RootCircuits Hardware</div><h1>Cybersecurity testing tools for the connected world.</h1><p>RootCircuits supplies practical equipment for authorized penetration testing and embedded security research—from wireless and NFC/RFID research tools to USB-UART adapters, RF modules, and IoT analysis kits. Explore hardware for examining, debugging, and learning how connected devices work, in systems you own or have permission to test.</p><div class="row"><a class="btn p" href="#/store">Browse the store</a><a class="btn" href="#/flasher">Open web flasher</a></div></div><section><div class="wrap"><div class="eyebrow">Selected hardware</div><h2>Made for your workbench</h2><div class="grid">' + PRODUCTS.filter(p => p.feat).map(card).join("") + '</div><div class="row"><a class="btn" href="#/store">View all hardware</a></div></div></section>' + respBanner,
 
       store: () => '<section><div class="wrap"><div class="store-intro"><div class="eyebrow">RootCircuits store</div><h1>Hardware, made straightforward.</h1><p>Browse practical tools for embedded development and authorized security research. Compare products, check availability, and build your order.</p></div><div class="store-toolbar"><input class="srch" id="q" placeholder="Search products or specifications" aria-label="Search devices"><select id="so" aria-label="Sort products"><option value="f">Sort: Featured</option><option value="l">Price: Low to High</option><option value="h">Price: High to Low</option><option value="n">Newest First</option></select></div><div class="chips" id="ch"></div><p class="store-count" id="storeCount" aria-live="polite"></p><div class="grid" id="pg"></div><div class="rv" style="margin-top:52px"><div class="eyebrow">Ordering</div><h2>From selection to delivery</h2>' + flow + '</div></div></section>',
 
@@ -1523,10 +1593,10 @@
         if (!p) return pages.nf();
         const sr = Object.entries(p.specs).map(([k, v]) => '<tr><th>' + k + '</th><td>' + v + '</td></tr>').join("");
         const fl = "<ul style='padding-left:20px;line-height:1.8;color:var(--tx)'>" + p.features.map(f => '<li>' + f + '</li>').join("") + "</ul>";
-        return '<section><div class="wrap"><a class="muted" href="#/store" style="font-size:.9rem">\u2190 Back to store</a><div class="two" style="margin-top:20px"><div class="product-detail-mark"><span>' + p.cat + '</span><strong>' + p.name + '</strong></div><div><span class="tag">' + p.cat + '</span><h1 style="font-size:2rem;margin-top:9px">' + p.name + '</h1><div style="display:flex;gap:13px;align-items:center;margin:9px 0 16px;flex-wrap:wrap"><span class="price" style="font-size:1.75rem">' + inr(p.price) + '</span><span class="status-badge ' + (p.stock ? "ok" : "no") + '"><span class="status-dot"></span>' + (p.stock ? "In Stock" : "Pre-order / On Request") + '</span></div><p class="muted" style="font-size:1rem;line-height:1.62">' + p.short + '</p><div style="margin:16px 0">' + fl + '</div><div class="row"><button type="button" class="btn p" onclick="addToCart(\'' + p.id + '\')">Add to Order Cart</button><a class="btn" href="' + waSingle(p) + '" target="_blank" rel="noopener noreferrer">WhatsApp Inquiry</a></div></div></div><div class="panel" style="margin-top:32px"><h3>Technical Specifications</h3><table class="specs-table" style="margin-top:13px">' + sr + '<tr><th>Protocols</th><td>' + p.protocols + '</td></tr><tr><th>OS Compatibility</th><td>' + p.compat + '</td></tr><tr><th>Power</th><td>' + p.power + '</td></tr><tr><th>Included</th><td>' + p.incl.join(", ") + '</td></tr><tr><th>Research Uses</th><td>' + p.uses.join(", ") + '</td></tr><tr><th>Firmware</th><td>' + p.fw + '</td></tr><tr><th>Warranty</th><td>' + p.warranty + '</td></tr><tr><th>Shipping</th><td>' + p.ship + '</td></tr></table></div></div></section>' + respBanner;
+        return '<section><div class="wrap"><a class="muted" href="#/store" style="font-size:.9rem">\u2190 Back to store</a><div class="two" style="margin-top:20px"><div class="product-detail-mark ' + (p.image ? "product-detail-image" : "") + '">' + (p.image ? '<img src="' + p.image + '" alt="' + p.name + '">' : '<span>' + p.cat + '</span><strong>' + p.name + '</strong>') + '</div><div><span class="tag">' + p.cat + '</span><h1 style="font-size:2rem;margin-top:9px">' + p.name + '</h1><div style="display:flex;gap:13px;align-items:center;margin:9px 0 16px;flex-wrap:wrap"><span class="price" style="font-size:1.75rem">' + inr(p.price) + '</span><span class="status-badge ' + (p.stock ? "ok" : "no") + '"><span class="status-dot"></span>' + (p.stock ? "In Stock" : "Pre-order / On Request") + '</span></div><p class="muted" style="font-size:1rem;line-height:1.62">' + p.short + '</p><div style="margin:16px 0">' + fl + '</div><div class="row"><button type="button" class="btn p" onclick="addToCart(\'' + p.id + '\')">Add to Order Cart</button><a class="btn" href="' + waSingle(p) + '" target="_blank" rel="noopener noreferrer">WhatsApp Inquiry</a></div></div></div><div class="panel rv" style="margin-top:32px"><h3>Technical Specifications</h3><table class="specs-table" style="margin-top:13px">' + sr + '<tr><th>Protocols</th><td>' + p.protocols + '</td></tr><tr><th>OS Compatibility</th><td>' + p.compat + '</td></tr><tr><th>Power</th><td>' + p.power + '</td></tr><tr><th>Included</th><td>' + p.incl.join(", ") + '</td></tr><tr><th>Research Uses</th><td>' + p.uses.join(", ") + '</td></tr><tr><th>Firmware</th><td>' + p.fw + '</td></tr><tr><th>Warranty</th><td>' + p.warranty + '</td></tr><tr><th>Shipping</th><td>' + p.ship + '</td></tr></table></div></div></section>' + respBanner;
       },
 
-      flasher: () => '<section><div class="wrap"><div class="eyebrow">Browser Firmware Flasher</div><h2>Web Serial Firmware Tool</h2><p class="muted" style="max-width:580px;font-size:1rem">Flash official RootCircuits firmware from your browser via Web Serial. No local toolchain needed. Requires Chrome, Edge, or Opera.</p><div class="grid" style="margin:26px 0 32px">' + FLASH_DEVICES.map(f => '<div class="card rv"><div class="cb"><h3>' + f.dev + '</h3><p><b>MCU:</b> ' + f.mcu + '<br><b>Connection:</b> ' + f.conn + '<br><b>Driver:</b> ' + f.drv + '</p><span class="status-badge ' + (f.web ? "ok" : "no") + '"><span class="status-dot"></span>' + (f.web ? "Web Serial Ready" : "Manual Flash Only") + '</span></div></div>').join("") + '</div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;flex-wrap:wrap;gap:8px"><h3 style="margin:0">Flasher Console</h3><span class="tag" id="fs">Disconnected</span></div><div class="pipe" id="pp"><span class="on">1. Connect</span><span>2. Detect</span><span>3. Select</span><span>4. Flash</span><span>5. Verify</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px" class="flasher-form-grid"><div><label for="fwSelect">Target Device</label><select id="fwSelect">' + FLASH_DEVICES.filter(f => f.web).map((f, i) => '<option value="' + i + '">' + f.dev + ' \u2014 ' + f.fw + '</option>').join("") + '</select></div><div><label for="baudSelect">Baud Rate</label><select id="baudSelect"><option value="115200">115200 (Standard)</option><option value="460800">460800 (High Speed)</option><option value="921600">921600 (Ultra Speed)</option></select></div></div><div class="prog"><i id="pb"></i></div><div class="row" style="margin:0 0 13px"><button type="button" class="btn p" id="cnBtn">Connect via Web Serial</button><button type="button" class="btn" id="flBtn" disabled>Flash Firmware</button><button type="button" class="btn" id="demoBtn">Simulate Demo</button></div><div class="terminal-window"><div class="terminal-bar"><div class="terminal-dots"><span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span></div><span class="terminal-title">Web Serial Console \u2014 115200 Baud</span><span class="terminal-badge">READY</span></div><div class="log" id="lg" role="log">Ready. Connect an ESP32 board via USB-C using Chrome, Edge, or Opera.</div></div></div><h2 style="margin-top:48px">Manual Flashing Instructions</h2><div class="steps"><div><b>Install USB Driver</b><small>Ensure CP210x / CH340 VCP drivers are installed on your host.</small></div><div><b>Enter Bootloader Mode</b><small>Hold BOOT, press RESET once, then release BOOT.</small></div><div><b>Run Esptool CLI</b><small>esptool.py -p COMx write_flash 0x10000 firmware.bin</small></div><div><b>Verify Installation</b><small>Open serial monitor at 115200 baud to check boot logs.</small></div></div></div></section>',
+      flasher: () => '<section><div class="wrap"><div class="eyebrow">Browser Firmware Flasher</div><h2>Web Serial Firmware Tool</h2><p class="muted" style="max-width:580px;font-size:1rem">Flash official RootCircuits firmware from your browser via Web Serial. No local toolchain needed. Requires Chrome, Edge, or Opera.</p><div class="grid" style="margin:26px 0 32px">' + FLASH_DEVICES.map(f => '<div class="card rv"><div class="cb"><h3>' + f.dev + '</h3><p><b>MCU:</b> ' + f.mcu + '<br><b>Connection:</b> ' + f.conn + '<br><b>Driver:</b> ' + f.drv + '</p><span class="status-badge ' + (f.web ? "ok" : "no") + '"><span class="status-dot"></span>' + (f.web ? "Web Serial Ready" : "Manual Flash Only") + '</span></div></div>').join("") + '</div><div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:13px;flex-wrap:wrap;gap:8px"><h3 style="margin:0">Flasher Console</h3><span class="tag" id="fs">Disconnected</span></div><div class="pipe" id="pp"><span class="on">1. Connect</span><span>2. Detect</span><span>3. Select</span><span>4. Flash</span><span>5. Verify</span></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px" class="flasher-form-grid"><div><label for="fwSelect">Target Device</label><select id="fwSelect">' + FLASH_DEVICES.filter(f => f.web).map((f, i) => '<option value="' + i + '">' + f.dev + ' \u2014 ' + f.fw + '</option>').join("") + '</select></div><div><label for="baudSelect">Baud Rate</label><select id="baudSelect"><option value="115200">115200 (Standard)</option><option value="460800">460800 (High Speed)</option><option value="921600">921600 (Ultra Speed)</option></select></div></div><div class="prog"><i id="pb"></i></div><div class="row" style="margin:0 0 13px"><button type="button" class="btn p" id="cnBtn">Connect via Web Serial</button><button type="button" class="btn" id="flBtn" disabled>Flash Firmware</button><button type="button" class="btn" id="demoBtn">Simulate Demo</button></div><div class="terminal-window"><div class="terminal-bar"><div class="terminal-dots"><span class="t-dot red"></span><span class="t-dot yellow"></span><span class="t-dot green"></span></div><span class="terminal-title">Web Serial Console \u2014 115200 Baud</span><span class="terminal-badge">READY</span></div><div class="log" id="lg" role="log">Ready. Connect an ESP32 board via USB-C using Chrome, Edge, or Opera.</div></div></div><h2 style="margin-top:48px">Manual Flashing Instructions</h2><div class="steps rv"><div><b>Install USB Driver</b><small>Ensure CP210x / CH340 VCP drivers are installed on your host.</small></div><div><b>Enter Bootloader Mode</b><small>Hold BOOT, press RESET once, then release BOOT.</small></div><div><b>Run Esptool CLI</b><small>esptool.py -p COMx write_flash 0x10000 firmware.bin</small></div><div><b>Verify Installation</b><small>Open serial monitor at 115200 baud to check boot logs.</small></div></div></div></section>',
 
       blogs: () => '<section><div class="wrap"><div class="eyebrow">Research &amp; Technical Guides</div><h2>Blog</h2><div class="bar"><input class="srch" id="bq" placeholder="Search articles &amp; guides\u2026" aria-label="Search articles"></div><div class="chips" id="bc"></div><div class="grid" id="bgd"></div></div></section>',
 
@@ -1538,10 +1608,10 @@
           .replace(/^### (.+)$/gm, '</p><h3>$1</h3><p>')
           .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
           .replace(/\n\n/g, '</p><p>');
-        return '<section><div class="wrap art" style="max-width:760px"><a class="muted" href="#/blogs" style="font-family:var(--font-mono);font-size:.87rem">\u2190 All Articles</a><div class="tag" style="margin-top:15px">' + p.c + '</div><h1 style="font-size:2rem;margin-top:9px">' + p.t + '</h1><p class="muted" style="font-family:var(--font-mono);font-size:.85rem">' + p.a + ' \u00b7 ' + p.d + ' \u00b7 ' + p.r + '</p><div class="panel" style="margin:20px 0"><h4 style="margin-bottom:7px;color:var(--tx-heading)">Contents</h4><ul style="margin:0;padding-left:20px;color:var(--cyan)">' + p.x.map(x => '<li>' + x + '</li>').join("") + '</ul></div><div style="margin-top:22px"><p>' + bodyHtml + '</p></div><h3 style="margin-top:44px">More Articles</h3><div class="grid" style="margin-top:12px">' + POSTS.filter(x => x.id !== id).map(x => '<a class="card" href="#/b/' + x.id + '"><div class="cb"><span class="tag">' + x.c + '</span><h3>' + x.t + '</h3><p class="muted" style="font-size:.84rem">' + x.a + ' \u00b7 ' + x.d + '</p></div></a>').join("") + '</div></div></section>';
+        return '<section><div class="wrap art" style="max-width:760px"><a class="muted" href="#/blogs" style="font-family:var(--font-mono);font-size:.87rem">\u2190 All Articles</a><div class="tag" style="margin-top:15px">' + p.c + '</div><h1 style="font-size:2rem;margin-top:9px">' + p.t + '</h1><p class="muted" style="font-family:var(--font-mono);font-size:.85rem">' + p.a + ' \u00b7 ' + p.d + ' \u00b7 ' + p.r + '</p><div class="panel" style="margin:20px 0"><h4 style="margin-bottom:7px;color:var(--tx-heading)">Contents</h4><ul style="margin:0;padding-left:20px;color:var(--cyan)">' + p.x.map(x => '<li>' + x + '</li>').join("") + '</ul></div><div style="margin-top:22px"><p>' + bodyHtml + '</p></div><h3 style="margin-top:44px">More Articles</h3><div class="grid" style="margin-top:12px">' + POSTS.filter(x => x.id !== id).map(x => '<a class="card rv" href="#/b/' + x.id + '"><div class="cb"><span class="tag">' + x.c + '</span><h3>' + x.t + '</h3><p class="muted" style="font-size:.84rem">' + x.a + ' \u00b7 ' + x.d + '</p></div></a>').join("") + '</div></div></section>';
       },
 
-      about: () => '<section><div class="wrap" style="max-width:840px"><div class="eyebrow">About RootCircuits</div><h1>Hardware Security Laboratory Tools</h1><p class="muted" style="font-size:1.08rem;line-height:1.75">RootCircuits is an independent hardware engineering initiative focused on producing reliable diagnostic tools for cybersecurity professionals, penetration testing teams, embedded system developers, and academic security researchers.</p><h2 style="margin-top:44px">Core Principles</h2><div class="grid" style="margin-top:16px"><div class="panel"><h3 style="color:var(--red)">Open Architectures</h3><p class="muted">No proprietary locks. Research boards expose standardized pinouts, accessible serial consoles, and re-flashable microcontrollers.</p></div><div class="panel"><h3 style="color:var(--cyan)">Reliable Hardware</h3><p class="muted">Multi-voltage logic protection, ESD safeguards, and durable PCB designs built for laboratory environments.</p></div></div><h2 style="margin-top:44px">Product Domains</h2><div class="grid" style="margin-top:16px">' + ["Wi-Fi & Bluetooth Security Probes", "Multi-Voltage USB-UART Bridges", "NFC / RFID High-Frequency Readers", "SPI Flash Memory Programmers", "IoT Hardware Pentest Kits"].map(x => '<div class="panel rv"><b>\u25b8 ' + x + '</b></div>').join("") + '</div></div></section>' + respBanner,
+      about: () => '<section><div class="wrap" style="max-width:840px"><div class="eyebrow">About RootCircuits</div><h1>Hardware Security Laboratory Tools</h1><p class="muted" style="font-size:1.08rem;line-height:1.75">RootCircuits is an independent hardware engineering initiative focused on producing reliable diagnostic tools for cybersecurity professionals, penetration testing teams, embedded system developers, and academic security researchers.</p><h2 style="margin-top:44px">Core Principles</h2><div class="grid" style="margin-top:16px"><div class="panel rv"><h3 style="color:var(--red)">Open Architectures</h3><p class="muted">No proprietary locks. Research boards expose standardized pinouts, accessible serial consoles, and re-flashable microcontrollers.</p></div><div class="panel rv"><h3 style="color:var(--cyan)">Reliable Hardware</h3><p class="muted">Multi-voltage logic protection, ESD safeguards, and durable PCB designs built for laboratory environments.</p></div></div><h2 style="margin-top:44px">Product Domains</h2><div class="grid" style="margin-top:16px">' + ["Wi-Fi & Bluetooth Security Probes", "Multi-Voltage USB-UART Bridges", "NFC / RFID High-Frequency Readers", "SPI Flash Memory Programmers", "IoT Hardware Pentest Kits"].map(x => '<div class="panel rv"><b>\u25b8 ' + x + '</b></div>').join("") + '</div></div></section>' + respBanner,
 
       contact: () => '<section><div class="wrap"><div class="eyebrow">Get In Touch</div><h2>Contact RootCircuits</h2><div class="two"><form class="panel" id="cf" novalidate><h3>Send Message</h3><label for="cn_name">Name</label><input id="cn_name" type="text" required placeholder="Your full name"><label for="cn_email">Email Address</label><input id="cn_email" type="email" required placeholder="name@domain.com"><label for="cn_sub">Subject</label><input id="cn_sub" type="text" required placeholder="Hardware inquiry, order, technical support\u2026"><label for="cn_msg">Message</label><textarea id="cn_msg" rows="5" required placeholder="Write your inquiry or bulk order requirements\u2026"></textarea><div class="row"><button type="submit" class="btn p">Submit Inquiry</button></div></form><div class="panel"><h3>Direct Channels</h3><p class="muted">For custom orders, technical assistance, or bulk procurement:</p><p><b>Email:</b> <a href="mailto:' + CONFIG.email + '" style="color:var(--cyan)">' + CONFIG.email + '</a></p><p><b>WhatsApp:</b> Instant messaging for order updates and shipping confirmation.</p><div class="row" style="margin-top:18px"><a class="btn p" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener noreferrer">Open WhatsApp Chat</a></div></div></div><h2 style="margin-top:48px">Frequently Asked Questions</h2>' + faqHtml() + '</div></section>',
 
@@ -1557,12 +1627,137 @@
 
     const NAV = [["Home", "/"], ["Store", "/store"], ["Flasher", "/flasher"], ["Blog", "/blogs"], ["About", "/about"], ["Contact", "/contact"]];
 
+    function initBgFluid() {
+      const canvas = $("#bgFluidCanvas");
+      if (!canvas) return;
+
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced) return;
+
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      let w = 0;
+      let h = 0;
+      let dpr = 1;
+      let time = 0;
+      let targetX = 0.65;
+      let targetY = 0.35;
+      let curX = 0.65;
+      let curY = 0.35;
+      let pointerEnergy = 0;
+      let targetEnergy = 0;
+      let scrollOffset = 0;
+
+      const waves = [
+        { amp: 46, freq: 0.0021, speed: 0.0085, yOffset: 0.24, color: "rgba(226, 96, 84, 0.20)", width: 1.5, phase: 0.0 },
+        { amp: 60, freq: 0.0017, speed: 0.0065, yOffset: 0.42, color: "rgba(170, 180, 191, 0.13)", width: 1.2, phase: 1.4 },
+        { amp: 40, freq: 0.0028, speed: 0.0100, yOffset: 0.58, color: "rgba(226, 96, 84, 0.14)", width: 1.3, phase: 2.7 },
+        { amp: 54, freq: 0.0019, speed: 0.0055, yOffset: 0.76, color: "rgba(170, 180, 191, 0.09)", width: 1.1, phase: 4.2 },
+        { amp: 34, freq: 0.0025, speed: 0.0075, yOffset: 0.88, color: "rgba(226, 96, 84, 0.11)", width: 1.0, phase: 5.5 }
+      ];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = Math.max(1, window.innerWidth);
+        h = Math.max(1, window.innerHeight);
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener("pointermove", e => {
+        if (!w || !h) return;
+        targetX = Math.max(0, Math.min(1, e.clientX / w));
+        targetY = Math.max(0, Math.min(1, e.clientY / h));
+        targetEnergy = 1;
+      }, { passive: true });
+      document.addEventListener("mouseleave", () => {
+        targetEnergy = 0;
+        targetX = 0.65;
+        targetY = 0.35;
+      }, { passive: true });
+
+      function drawFrame() {
+        if (document.visibilityState !== "hidden") {
+          time += 1;
+          curX += (targetX - curX) * 0.04;
+          curY += (targetY - curY) * 0.04;
+          pointerEnergy += (targetEnergy - pointerEnergy) * 0.035;
+          scrollOffset += ((window.scrollY * 0.05) - scrollOffset) * 0.08;
+
+          ctx.clearRect(0, 0, w, h);
+
+          const gx1 = w * (0.68 + Math.sin(time * 0.004) * 0.12 + (curX - 0.5) * 0.16);
+          const gy1 = h * (0.28 + Math.cos(time * 0.0035) * 0.1 + (curY - 0.5) * 0.16);
+          const orb1 = ctx.createRadialGradient(gx1, gy1, 0, gx1, gy1, Math.max(w, h) * 0.45);
+          orb1.addColorStop(0, "rgba(226, 96, 84, 0.13)");
+          orb1.addColorStop(0.55, "rgba(226, 96, 84, 0.035)");
+          orb1.addColorStop(1, "rgba(17, 19, 21, 0)");
+          ctx.fillStyle = orb1;
+          ctx.fillRect(0, 0, w, h);
+
+          const gx2 = w * (0.24 + Math.cos(time * 0.003) * 0.1);
+          const gy2 = h * (0.78 + Math.sin(time * 0.0035) * 0.08);
+          const orb2 = ctx.createRadialGradient(gx2, gy2, 0, gx2, gy2, Math.max(w, h) * 0.4);
+          orb2.addColorStop(0, "rgba(170, 180, 191, 0.08)");
+          orb2.addColorStop(0.55, "rgba(170, 180, 191, 0.02)");
+          orb2.addColorStop(1, "rgba(17, 19, 21, 0)");
+          ctx.fillStyle = orb2;
+          ctx.fillRect(0, 0, w, h);
+
+          const step = Math.max(10, Math.floor(w / 72));
+
+          for (let i = 0; i < waves.length; i++) {
+            const wave = waves[i];
+            const baseY = h * wave.yOffset;
+
+            ctx.beginPath();
+            for (let x = 0; x <= w + step; x += step) {
+              const nx = x / w;
+              const dist = Math.abs(nx - curX);
+              const ripple = Math.exp(-dist * dist * 8) * pointerEnergy * (curY - 0.5) * 32;
+
+              const y = baseY
+                + Math.sin(x * wave.freq + time * wave.speed + wave.phase + scrollOffset * 0.02) * wave.amp
+                + Math.cos(x * wave.freq * 0.55 - time * wave.speed * 0.7 + wave.phase) * (wave.amp * 0.45)
+                + ripple;
+
+              if (x === 0) ctx.moveTo(x, y);
+              else ctx.lineTo(x, y);
+            }
+
+            ctx.strokeStyle = wave.color;
+            ctx.lineWidth = wave.width;
+            ctx.stroke();
+
+            if (i < 2) {
+              ctx.lineTo(w, h);
+              ctx.lineTo(0, h);
+              ctx.closePath();
+              const fillGrad = ctx.createLinearGradient(0, baseY - wave.amp, 0, h);
+              fillGrad.addColorStop(0, i === 0 ? "rgba(226, 96, 84, 0.04)" : "rgba(170, 180, 191, 0.022)");
+              fillGrad.addColorStop(1, "rgba(17, 19, 21, 0)");
+              ctx.fillStyle = fillGrad;
+              ctx.fill();
+            }
+          }
+        }
+
+        requestAnimationFrame(drawFrame);
+      }
+
+      resize();
+      requestAnimationFrame(drawFrame);
+    }
+
     function initChrome() {
       const footerHtml = '<div><div style="display:flex;align-items:center;gap:9px;margin-bottom:11px"><img src="logo.jpg" alt="RootCircuits" style="width:34px;height:34px;border-radius:8px;border:1px solid var(--line-strong)"><div style="font:700 1.2rem var(--font-head);letter-spacing:.08em;color:var(--tx-heading)">ROOT<b style="color:var(--red)">CIRCUITS</b></div></div><p class="muted" style="font-size:.86rem;line-height:1.65">Hardware built for security research. Engineered for authorized penetration testing, firmware debugging, and embedded cybersecurity education.</p></div><div><h4>Navigation</h4><a href="#/">Home</a><a href="#/store">Store</a><a href="#/flasher">Web Flasher</a><a href="#/blogs">Blog</a><a href="#/about">About</a><a href="#/contact">Contact</a></div><div><h4>Categories</h4><a href="#/store?c=Wi-Fi+Security">Wi-Fi Security</a><a href="#/store?c=Hardware+Security">Hardware Security</a><a href="#/store?c=NFC+%2F+RFID">NFC / RFID</a><a href="#/store?c=IoT+Security">IoT Security</a><a href="#/store?c=RF+Research">RF Research</a></div><div><h4>Policies</h4><a href="#/privacy">Privacy Policy</a><a href="#/terms">Terms &amp; Conditions</a><a href="#/shipping">Shipping Policy</a><a href="#/returns">Returns &amp; Refunds</a><a href="#/warranty">Warranty</a><a href="#/responsible">Responsible Use</a></div>';
 
       $("#ft").innerHTML = footerHtml;
-
-      $("#mnv").innerHTML = NAV.map(n => '<a href="#' + n[1] + '" style="padding:10px 11px;color:var(--tx-heading);font-weight:600;border-radius:8px" onclick="closeMobileDrawer()">' + n[0] + '</a>').join("");
+      const copyrightYear = $("#copyrightYear");
+      if (copyrightYear) copyrightYear.textContent = new Date().getFullYear();
 
       const bg = $("#bg");
       if (bg) bg.onclick = () => {
@@ -1574,6 +1769,24 @@
         bg.setAttribute("aria-label", open ? "Close menu" : "Open menu");
         bg.innerHTML = open ? "&times;" : "&#9776;";
       };
+
+      const hd = $("#hd");
+      if (hd) {
+        const onScroll = () => hd.classList.toggle("scrolled", window.scrollY > 12);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+      }
+
+      const app = $("#app");
+      if (app) {
+        app.addEventListener("pointermove", e => {
+          const cardEl = e.target.closest(".card");
+          if (!cardEl) return;
+          const r = cardEl.getBoundingClientRect();
+          cardEl.style.setProperty("--mx", (e.clientX - r.left) + "px");
+          cardEl.style.setProperty("--my", (e.clientY - r.top) + "px");
+        }, { passive: true });
+      }
 
       const gs = $("#gs");
       if (gs) gs.onkeydown = e => { if (e.key === "Enter" && gs.value.trim()) location.hash = "/store?q=" + encodeURIComponent(gs.value.trim()); };
@@ -1596,7 +1809,7 @@
           if (cartButton) cartButton.focus();
           return;
         }
-        const tag = document.activeElement.tagName;
+        const tag = document.activeElement ? document.activeElement.tagName : "";
         if (e.key === "/" && tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") { e.preventDefault(); const g = $("#gs"); if (g) g.focus(); }
       });
 
@@ -1733,8 +1946,41 @@
     }
 
     function reveal() {
-      const io = new IntersectionObserver(entries => { entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }); }, { threshold: .08 });
-      document.querySelectorAll(".rv:not(.in)").forEach(el => io.observe(el));
+      if (revealObserver) { revealObserver.disconnect(); revealObserver = null; }
+      const targets = Array.from(document.querySelectorAll(".rv:not(.in)"));
+      if (!targets.length) return;
+
+      targets.forEach((el, idx) => {
+        const parent = el.parentElement;
+        const siblingIndex = parent ? Array.from(parent.children).indexOf(el) : idx;
+        const delay = (siblingIndex >= 0 ? Math.min(siblingIndex, 8) : 0) * 65;
+        el.style.setProperty("--rv-delay", delay + "ms");
+      });
+
+      const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduced || !("IntersectionObserver" in window)) {
+        targets.forEach(el => el.classList.add("in"));
+        return;
+      }
+
+      revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("in");
+            revealObserver.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+
+      targets.forEach(el => revealObserver.observe(el));
+    }
+
+    function isNavActive(navPath, path, key) {
+      if (navPath === path) return true;
+      if (navPath !== "/" && path.startsWith(navPath)) return true;
+      if (navPath === "/store" && key === "p") return true;
+      if (navPath === "/blogs" && key === "b") return true;
+      return false;
     }
 
     function route() {
@@ -1746,10 +1992,25 @@
       if (key === "p" || key === "b") { html = pages[key] ? pages[key](seg[2]) : pages.nf(); }
       else { html = (pages[key] || pages.nf)(); }
 
-      const app = $("#app"); if (app) app.innerHTML = html;
+      const app = $("#app");
+      if (app) {
+        app.classList.remove("page-enter");
+        app.innerHTML = html;
+        void app.offsetWidth;
+        app.classList.add("page-enter");
+      }
 
       const nv = $("#nv");
-      if (nv) nv.innerHTML = NAV.map(n => { const on = n[1] === path || (n[1] !== "/" && path.startsWith(n[1])); return '<a href="#' + n[1] + '" class="' + (on ? "on" : "") + '">' + n[0] + '</a>'; }).join("");
+      if (nv) nv.innerHTML = NAV.map(n => {
+        const on = isNavActive(n[1], path, key);
+        return '<a href="#' + n[1] + '" class="' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : '') + '>' + n[0] + '</a>';
+      }).join("");
+
+      const mnv = $("#mnv");
+      if (mnv) mnv.innerHTML = NAV.map(n => {
+        const on = isNavActive(n[1], path, key);
+        return '<a href="#' + n[1] + '" class="' + (on ? "on" : "") + '"' + (on ? ' aria-current="page"' : '') + ' style="padding:10px 12px;color:var(--tx-heading);font-weight:600;border-radius:8px" onclick="closeMobileDrawer()">' + n[0] + '</a>';
+      }).join("");
 
       closeMobileDrawer();
       window.scrollTo(0, 0);
@@ -1761,7 +2022,7 @@
     }
 
     window.addEventListener("hashchange", route);
-    window.addEventListener("DOMContentLoaded", () => { initChrome(); loadCart(); route(); });
+    window.addEventListener("DOMContentLoaded", () => { initBgFluid(); initChrome(); loadCart(); route(); });
   </script>
 </body>
 </html>
